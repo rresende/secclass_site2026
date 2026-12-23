@@ -3,7 +3,7 @@
   --navy: #2c2c54;
   --indigo: #474787;
   --indigo-2: #40407a;
-  --accent: #088ee9;
+  --accent: #0670b8;
   --sand: #fcc56f;
   --ink: #16252d;
   --muted: #5b6470;
@@ -59,7 +59,7 @@ p { margin: 0 0 1em; }
 
 /* Botões */
 .btn { display: inline-block; background: var(--accent); color: #fff !important; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px; border: 2px solid var(--accent); transition: background .15s, transform .15s; }
-.btn:hover { background: #0677c4; border-color: #0677c4; transform: translateY(-1px); }
+.btn:hover { background: #055c99; border-color: #055c99; transform: translateY(-1px); }
 .btn-ghost { background: transparent; border-color: rgba(255,255,255,.7); }
 .btn-ghost:hover { background: rgba(255,255,255,.12); border-color: #fff; }
 .btn-sm { padding: 6px 16px; font-size: .95rem; }
