@@ -26,10 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # Quando o domínio secclass.pt apontar para o GitHub Pages:
-          # SITE_URL: https://secclass.pt  e  BASE_PATH: /
-          SITE_URL: https://rresende.github.io
-          BASE_PATH: /secclass_site2026
+          SITE_URL: https://secclass.pt
+          BASE_PATH: /
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
