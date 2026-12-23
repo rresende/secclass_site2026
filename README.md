@@ -17,7 +17,7 @@ Todo o conteúdo está em três ficheiros de texto. No GitHub, abra o ficheiro, 
 | Trabalhos que usam o SECClasS | `src/data/publicacoes.yml` |
 | Arquivo de notícias do projeto 2020–2023 | `src/data/noticias.yml` |
 
-**Ao lançar uma nova versão:** (1) publique a release no repositório `secclass`; (2) em `site.yml` atualize `versao_atual`, os `termos` de cada tabela, os links em `downloads` e acrescente um bloco no topo de `versoes`.
+**Ao lançar uma nova versão:** (1) publique a release no repositório `secclass`; (2) em `site.yml` atualize `versao_atual`, os `termos` de cada tabela, os links em `downloads` e acrescente um bloco no topo de `versoes`; (3) atualize os dados da pesquisa com `python scripts/gerar_dados_pesquisa.py "Tabelas SECClasS V2.0.xlsx" 2.0` (com o Excel e o número da nova versão).
 
 PDFs próprios (manuais, artigos): coloque-os em `public/docs/` e indique-os no campo `ficheiro`. Enquanto o ficheiro não existir, o site mostra "em migração" em vez de um link partido.
 

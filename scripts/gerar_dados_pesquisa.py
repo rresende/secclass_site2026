@@ -1,8 +1,5 @@
 """
-Gera scripts/dados/secclass.json (dados para uma pesquisa rápida no site) a partir do Excel das tabelas.
-
-EM ESPERA: a pesquisa rápida no site não está ativa (a decidir com a equipa da app pesquisa.secclass.pt).
-Para a ativar, o ficheiro gerado deve passar para public/data/ e ser lido por um script da página /pesquisa/.
+Gera public/data/secclass.json, os dados da página /pesquisa/, a partir do Excel das tabelas.
 
 Uso (ao publicar uma nova versão do SECClasS):
     pip install openpyxl
@@ -32,6 +29,6 @@ for r in linhas[1:]:
     nacional = en.lower().startswith("termo introduzido pelo secclass")
     termos.append([codigo, pt, "" if nacional else en, 1 if nacional else 0])
 
-out = pathlib.Path(__file__).resolve().parent / "dados" / "secclass.json"
+out = pathlib.Path(__file__).resolve().parent.parent / "public" / "data" / "secclass.json"
 out.write_text(json.dumps({"versao": versao, "termos": termos}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print(f"{len(termos)} termos -> {out} ({out.stat().st_size // 1024} KB)")

@@ -1,31 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, url } from '../lib/data.js';
+import { site, url, totalTermos, fmt } from '../lib/data.js';
 const tabelas = site.downloads.find((d) => d.pagina?.includes('#tabelas'));
 ---
 <Base title="Pesquisa" description="Pesquise os 17 mil termos do SECClasS por código, título em português ou título Uniclass.">
   <section class="section" style="padding-top:32px">
-    <div class="wrap">
+    <div class="wrap" style="max-width:900px">
       <p class="kicker"><a href={url('/')}>SECClasS</a> / Pesquisa</p>
       <h1 style="font-size:clamp(1.6rem,3.5vw,2.2rem)">Pesquisar termos do SECClasS</h1>
-      <p class="intro">Pesquise por código (ex.: <code>Ss_25_10</code>), por título em português ou pelo título original Uniclass, com filtros por tabela e versão.</p>
-    </div>
-    {site.pesquisa_embebida ? (
-      <div class="wrap">
-        <iframe id="pesquisa-frame" class="search-frame" src={site.pesquisa_url} data-modelo={site.pesquisa_url_termo} title="Ferramenta de pesquisa SECClasS" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      </div>
-    ) : (
-      <div class="wrap" style="max-width:860px">
-        <div class="callout">
-          <h3>Ferramenta de pesquisa em manutenção</h3>
-          <p>A ferramenta de pesquisa online está temporariamente indisponível nesta página. Entretanto, pode consultar todos os termos no ficheiro das tabelas, que permite filtrar e procurar por código, título em português ou título Uniclass.</p>
-          <div class="dl" style="margin-bottom:0">
-            <a class="btn" href={tabelas?.descarregar}>Descarregar as tabelas SECClasS (.xlsx)</a>
-            <a class="btn btn-outline" href={url('/ferramentas-bim/#tabelas')}>Como usar o ficheiro</a>
-          </div>
+      <p class="intro">Pesquise os {fmt(totalTermos)} termos da versão {site.versao_atual.numero} por código (ex.: <code>Ss_25_10</code>), por título em português ou pelo título original Uniclass.</p>
+
+      <form id="pesquisa" class="pesquisa-form" role="search" data-dados={url('/data/secclass.json')}>
+        <div>
+          <label for="q">Termo ou código</label>
+          <input id="q" name="q" type="search" placeholder="Ex.: parede, Ss_25_10, door…" autocomplete="off" />
         </div>
-      </div>
-    )}
+        <div>
+          <label for="tabela">Tabela</label>
+          <select id="tabela" name="tabela">
+            <option value="">Todas</option>
+            {site.tabelas.map((t) => <option value={t.codigo}>{t.codigo} · {t.nome}</option>)}
+          </select>
+        </div>
+        <button class="btn" type="submit">Pesquisar</button>
+      </form>
+
+      <p id="pesquisa-estado" class="muted" role="status">A carregar os termos…</p>
+      <noscript><p>A pesquisa precisa de JavaScript. Em alternativa, descarregue as tabelas em Excel.</p></noscript>
+      <ul id="pesquisa-lista" class="termos"></ul>
+      <button id="pesquisa-mais" class="btn btn-outline" type="button" hidden>Mostrar mais</button>
+
+      <p class="muted" style="margin-top:32px">Prefere trabalhar no Excel? <a href={tabelas?.descarregar}>Descarregue as tabelas SECClasS (.xlsx)</a>.</p>
+    </div>
   </section>
-  {site.pesquisa_embebida && <script is:inline src={url('/js/pesquisa.js')} defer></script>}
+  <script is:inline src={url('/js/pesquisa.js')} defer></script>
 </Base>
