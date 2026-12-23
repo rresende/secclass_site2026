@@ -127,7 +127,7 @@ downloads:
     descricao: "Parâmetros e mapeamento para exportar a classificação SECClasS em IFC, a partir do Revit e do Archicad."
     pagina: "ferramentas-bim/#ifc"
     descarregar: "https://github.com/rresende/secclass/tree/main/ClassificationFiles/IFC_files"
-    estado: "Em actualização"
+    estado: "Em atualização"
     destaque: true
   - titulo: "Uniformat II em português"
     formato: "Excel (.xlsx) e tabela para Revit"
