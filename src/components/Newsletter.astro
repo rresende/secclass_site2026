@@ -11,15 +11,18 @@ const honeypot = q ? `b_${q.get('u')}_${q.get('id')}` : '';
   <span id="newsletter" aria-hidden="true"></span><!-- âncora antiga, mantida para links já partilhados -->
   <h3>Subscrever Mailing List</h3>
   <p class="muted-light">Receba as novas versões das tabelas e as novidades do SECClasS. Pode cancelar a qualquer momento. Ver a <a href={url('/politica-de-privacidade/')}>Política de Privacidade</a>.</p>
-  {nl.mailchimp_url ? (
-    <a class="btn" href={nl.mailchimp_url} rel="noopener">Subscrever Mailing List</a>
-  ) : action ? (
+  {action ? (
     <form action={action} method="post" target="_blank" class="nl-form">
-      <label>Nome <input type="text" name="FNAME" autocomplete="given-name" /></label>
       <label>Email <input type="email" name="EMAIL" required autocomplete="email" /></label>
+      <label>Nome (opcional) <input type="text" name="FNAME" autocomplete="given-name" /></label>
+      {nl.mailchimp_consentimento && (
+        <label class="nl-check"><input type="checkbox" name={nl.mailchimp_consentimento} value="Y" required /> <span>Aceito receber por email as novidades do SECClasS.</span></label>
+      )}
       <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name={honeypot} tabindex="-1" value="" /></div>
       <button class="btn" type="submit">Subscrever Mailing List</button>
     </form>
+  ) : nl.mailchimp_url ? (
+    <a class="btn" href={nl.mailchimp_url} rel="noopener">Subscrever Mailing List</a>
   ) : (
     <Email email={site.contactos.email} subject="Subscrever mailing list SECClasS" label="Subscrever Mailing List" class="btn" />
   )}

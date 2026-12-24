@@ -174,7 +174,9 @@ details.more summary { cursor: pointer; font-weight: 700; color: var(--indigo); 
 .nl-form { display: grid; gap: 12px; }
 .nl-form label { display: grid; gap: 4px; font-size: .9rem; color: rgba(255,255,255,.8); }
 .nl-form input { font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.95); color: var(--ink); }
-.nl-form button { justify-self: start; cursor: pointer; }
+.nl-form button { justify-self: start; cursor: pointer; font-family: inherit; }
+.nl-form .nl-check { display: flex; align-items: flex-start; gap: 10px; }
+.nl-form .nl-check input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; padding: 0; }
 .legal h2 { font-size: 1.3rem; margin-top: 28px; }
 
 /* Páginas de texto (Markdown) */
