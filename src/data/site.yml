@@ -38,16 +38,16 @@ morada:
   - "1649-026 LISBOA"
   - "PORTUGAL"
 
-# Newsletter (Mailchimp, lista "SECClasS"). Preencha UMA das opções:
-#  1) mailchimp_url  (recomendado) — página de inscrição alojada no Mailchimp:
-#     Audience → Signup forms → Form builder → copiar o "Signup form URL"
-#     (ex.: http://eepurl.com/abc123). O botão abre essa página.
-#  2) mailchimp_action — formulário dentro do site: Signup forms → Embedded forms,
-#     copiar o atributo action="https://....list-manage.com/subscribe/post?u=...&id=f758f3d3ef".
-# Se ambos estiverem vazios, o botão abre um email (protegido) para info@secclass.pt.
+# Newsletter (Mailchimp, lista "SECClasS").
+#  mailchimp_action         — formulário dentro do site: endereço "subscribe/post" da lista.
+#  mailchimp_consentimento  — nome do campo de consentimento (RGPD) dessa lista.
+#  mailchimp_url            — página de inscrição alojada no Mailchimp. Só é usada se
+#                             mailchimp_action estiver vazio: o site mostra então um botão.
+# Se estiver tudo vazio, o botão abre um email (protegido) para info@secclass.pt.
 newsletter:
+  mailchimp_action: "https://secclass.us7.list-manage.com/subscribe/post?u=7b9faf99b1af02ea0e1457ee4&id=f758f3d3ef"
+  mailchimp_consentimento: "gdpr[50981]"
   mailchimp_url: "https://eepurl.com/jKs_oIITnm"
-  mailchimp_action: ""
 
 contactos:
   email: "info@secclass.pt"
